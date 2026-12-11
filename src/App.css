@@ -65,17 +65,6 @@ input:focus-visible {
   min-height: calc(100vh - 72px);
 }
 
-.app-shell main:has(.event-hero) {
-  background-image:
-    linear-gradient(to right, rgb(109 99 78 / 8%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(109 99 78 / 8%) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.app-shell:has(.event-modal-backdrop) main:has(.event-hero) {
-  background-image: none;
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -229,7 +218,12 @@ input:focus-visible {
   position: relative;
   overflow: hidden;
   padding: clamp(58px, 8vw, 100px) 24px clamp(48px, 6vw, 72px);
-  background: linear-gradient(180deg, #eee5d3 0%, var(--color-page) 100%);
+  background-image:
+    linear-gradient(to right, rgb(109 99 78 / 8%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(109 99 78 / 8%) 1px, transparent 1px),
+    linear-gradient(180deg, #eee5d3 0%, var(--color-page) 100%);
+  background-size: 40px 40px, 40px 40px, 100% 100%;
+  background-repeat: repeat, repeat, no-repeat;
   text-align: center;
 }
 
@@ -1670,16 +1664,6 @@ input:focus-visible {
   background: var(--color-page);
 }
 
-:root[data-theme="dark"] .app-shell main:has(.event-hero) {
-  background-image:
-    linear-gradient(to right, rgb(144 166 130 / 10%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(144 166 130 / 10%) 1px, transparent 1px);
-}
-
-:root[data-theme="dark"] .app-shell:has(.event-modal-backdrop) main:has(.event-hero) {
-  background-image: none;
-}
-
 :root[data-theme="dark"] button:focus-visible,
 :root[data-theme="dark"] input:focus-visible,
 :root[data-theme="dark"] .navbar-brand:focus-visible,
@@ -1730,7 +1714,10 @@ input:focus-visible {
 }
 
 :root[data-theme="dark"] .event-hero {
-  background: linear-gradient(180deg, #273128 0%, var(--color-page) 100%);
+  background-image:
+    linear-gradient(to right, rgb(144 166 130 / 10%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(144 166 130 / 10%) 1px, transparent 1px),
+    linear-gradient(180deg, #273128 0%, var(--color-page) 100%);
 }
 
 :root[data-theme="dark"] .event-hero-eyebrow,
