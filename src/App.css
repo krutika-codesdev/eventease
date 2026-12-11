@@ -65,6 +65,17 @@ input:focus-visible {
   min-height: calc(100vh - 72px);
 }
 
+.app-shell main:has(.event-hero) {
+  background-image:
+    linear-gradient(to right, rgb(109 99 78 / 8%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(109 99 78 / 8%) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.app-shell:has(.event-modal-backdrop) main:has(.event-hero) {
+  background-image: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -1296,7 +1307,7 @@ input:focus-visible {
   padding: 42px 24px;
   border: 1px dashed #cbbd9f;
   border-radius: var(--radius-lg);
-  background: rgb(255 253 247 / 88%);
+  background: var(--color-card);
   text-align: center;
 }
 
@@ -1659,6 +1670,16 @@ input:focus-visible {
   background: var(--color-page);
 }
 
+:root[data-theme="dark"] .app-shell main:has(.event-hero) {
+  background-image:
+    linear-gradient(to right, rgb(144 166 130 / 10%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(144 166 130 / 10%) 1px, transparent 1px);
+}
+
+:root[data-theme="dark"] .app-shell:has(.event-modal-backdrop) main:has(.event-hero) {
+  background-image: none;
+}
+
 :root[data-theme="dark"] button:focus-visible,
 :root[data-theme="dark"] input:focus-visible,
 :root[data-theme="dark"] .navbar-brand:focus-visible,
@@ -1985,7 +2006,7 @@ input:focus-visible {
 
 :root[data-theme="dark"] .events-empty {
   border-color: #647252;
-  background: rgb(37 45 36 / 90%);
+  background: var(--color-card);
 }
 
 :root[data-theme="dark"] .events-empty button {
