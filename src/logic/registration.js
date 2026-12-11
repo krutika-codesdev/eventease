@@ -11,8 +11,8 @@ export function getRegistrations() {
 export function registerForEvent(event, student) {
   const registrations = getRegistrations();
 
-  const name = student.name.trim();
-  const email = student.email.trim().toLowerCase();
+  const name = (student?.name ?? "").trim();
+  const email = (student?.email ?? "").trim().toLowerCase();
 
   
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

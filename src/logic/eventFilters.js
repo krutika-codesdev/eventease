@@ -10,7 +10,9 @@ export function searchEvents(events, searchTerm) {
       event.organizer,
       event.venue,
       event.description
-    ].some((value) => value.toLowerCase().includes(query))
+    ].some((value) =>
+        String(value || "").toLowerCase().includes(query)
+    )
   );
 }
 
