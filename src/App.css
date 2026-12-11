@@ -65,6 +65,13 @@ input:focus-visible {
   min-height: calc(100vh - 72px);
 }
 
+.app-shell main:has(.event-hero) {
+  background-image:
+    linear-gradient(to right, rgb(109 99 78 / 3%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(109 99 78 / 3%) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -1662,6 +1669,13 @@ input:focus-visible {
 :root[data-theme="dark"] body,
 :root[data-theme="dark"] .app-shell {
   background: var(--color-page);
+}
+
+:root[data-theme="dark"] .app-shell main:has(.event-hero) {
+  background-image:
+    linear-gradient(to right, rgb(144 166 130 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(144 166 130 / 4%) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 :root[data-theme="dark"] button:focus-visible,
