@@ -1,121 +1,293 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useMemo, useState } from 'react'
+
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import EventCard from './components/EventCard'
+import EventDetails from './components/EventDetails'
+import RegistrationForm from './components/RegistrationForm'
+import MyRegistrations from './components/MyRegistrations'
+
+import { events, categories } from './data/events'
+
+import {
+  getUpcomingEvents,
+  getFeaturedEvents,
+  getEventAvailability,
+} from './logic/eventDetails'
+
+import { getFilteredEvents } from './logic/eventFilters'
+
+import {
+  getRegistrations,
+  getStudentRegistrations,
+  registerForEvent,
+  cancelRegistration,
+  isRegistered,
+} from './logic/registration'
+
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [activeView, setActiveView] = useState('events')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('All')
+
+  const [selectedEvent, setSelectedEvent] = useState(null)
+  const [showRegistrationForm, setShowRegistrationForm] = useState(false)
+
+  const [studentEmail, setStudentEmail] = useState(
+    () => localStorage.getItem('eventease_student_email') || ''
+  )
+
+  const [registrations, setRegistrations] = useState(getRegistrations)
+  const [registrationError, setRegistrationError] = useState('')
+  const [registrationSuccess, setRegistrationSuccess] = useState(false)
+
+  const upcomingEvents = useMemo(
+    () => getUpcomingEvents(events),
+    []
+  )
+
+  const featuredEvents = useMemo(
+    () => getFeaturedEvents(upcomingEvents),
+    [upcomingEvents]
+  )
+
+  const filteredEvents = useMemo(
+    () => getFilteredEvents(upcomingEvents, searchTerm, selectedCategory),
+    [upcomingEvents, searchTerm, selectedCategory]
+  )
+
+  const myRegistrations = useMemo(
+    () => getStudentRegistrations(studentEmail),
+    [studentEmail, registrations]
+  )
+
+  function refreshRegistrations() {
+    setRegistrations(getRegistrations())
+  }
+
+  function handleHome() {
+    setActiveView('events')
+    setSelectedEvent(null)
+    setShowRegistrationForm(false)
+    setRegistrationError('')
+    setRegistrationSuccess(false)
+  }
+
+  function handleMyRegistrations() {
+    let email = studentEmail
+
+    if (!email) {
+      email = window.prompt('Enter your registered email address:')
+
+      if (!email || !email.trim()) {
+        return
+      }
+
+      email = email.trim().toLowerCase()
+      setStudentEmail(email)
+      localStorage.setItem('eventease_student_email', email)
+    }
+
+    setActiveView('registrations')
+    setSelectedEvent(null)
+    setShowRegistrationForm(false)
+  }
+
+  function handleViewDetails(event) {
+    setSelectedEvent(event)
+    setShowRegistrationForm(false)
+    setRegistrationError('')
+    setRegistrationSuccess(false)
+  }
+
+  function handleRegister() {
+    setShowRegistrationForm(true)
+    setRegistrationError('')
+    setRegistrationSuccess(false)
+  }
+
+  function handleRegistrationSubmit(student) {
+    const result = registerForEvent(selectedEvent, student)
+
+    if (!result.success) {
+      setRegistrationError(result.message)
+      return
+    }
+
+    const email = student.email.trim().toLowerCase()
+
+    setStudentEmail(email)
+    localStorage.setItem('eventease_student_email', email)
+
+    refreshRegistrations()
+    setRegistrationError('')
+    setRegistrationSuccess(true)
+  }
+
+  function handleCloseDetails() {
+    setSelectedEvent(null)
+    setShowRegistrationForm(false)
+    setRegistrationError('')
+    setRegistrationSuccess(false)
+  }
+
+  function handleCancelRegistration(registrationId) {
+    const confirmed = window.confirm(
+      'Are you sure you want to cancel this registration?'
+    )
+
+    if (!confirmed) return
+
+    const cancelled = cancelRegistration(registrationId)
+
+    if (cancelled) {
+      refreshRegistrations()
+    }
+  }
+
+  function getAvailability(event) {
+    return getEventAvailability(event, registrations)
+  }
+
+  function isStudentRegistered(event) {
+    return studentEmail
+      ? isRegistered(event.id, studentEmail)
+      : false
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app-shell">
+      <Navbar
+        activeView={activeView}
+        onHome={handleHome}
+        onMyRegistrations={handleMyRegistrations}
+        registrationCount={myRegistrations.length}
+      />
 
-      <div className="ticks"></div>
+      <main>
+        {activeView === 'events' ? (
+          <>
+            <Hero
+              searchTerm={searchTerm}
+              onSearchChange={setSearchTerm}
+              categories={categories}
+              selectedCategory={selectedCategory}
+              onCategoryChange={setSelectedCategory}
+            />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            <div className="events-container">
+              {!searchTerm && selectedCategory === 'All' && (
+                <section className="featured-section">
+                  <div className="section-heading">
+                    <p className="section-eyebrow">Handpicked for you</p>
+                    <h2>Featured Events</h2>
+                  </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+                  <div className="event-grid">
+                    {featuredEvents.map((event) => (
+                      <EventCard
+                        key={event.id}
+                        event={event}
+                        availability={getAvailability(event)}
+                        onViewDetails={handleViewDetails}
+                        isRegistered={isStudentRegistered(event)}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <section className="all-events-section">
+                <div className="section-heading">
+                  <p className="section-eyebrow">Explore and participate</p>
+                  <h2>
+                    {searchTerm || selectedCategory !== 'All'
+                      ? 'Search Results'
+                      : 'All Upcoming Events'}
+                  </h2>
+                  <p>
+                    {filteredEvents.length} event
+                    {filteredEvents.length !== 1 ? 's' : ''} found
+                  </p>
+                </div>
+
+                {filteredEvents.length > 0 ? (
+                  <div className="event-grid">
+                    {filteredEvents.map((event) => (
+                      <EventCard
+                        key={event.id}
+                        event={event}
+                        availability={getAvailability(event)}
+                        onViewDetails={handleViewDetails}
+                        isRegistered={isStudentRegistered(event)}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="events-empty">
+                    <h3>No events found</h3>
+                    <p>
+                      Try another search term or select a different category.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSearchTerm('')
+                        setSelectedCategory('All')
+                      }}
+                    >
+                      Clear Filters
+                    </button>
+                  </div>
+                )}
+              </section>
+            </div>
+          </>
+        ) : (
+          <div className="events-container">
+            <MyRegistrations
+              registrations={myRegistrations}
+              onCancelRegistration={handleCancelRegistration}
+            />
+          </div>
+        )}
+      </main>
+
+      {selectedEvent && (
+        showRegistrationForm ? (
+          <div className="event-modal-backdrop">
+            <div className="registration-modal">
+              <button
+                className="event-modal-close"
+                type="button"
+                onClick={handleCloseDetails}
+                aria-label="Close registration"
+              >
+                ×
+              </button>
+
+              <RegistrationForm
+                event={selectedEvent}
+                onSubmit={handleRegistrationSubmit}
+                onCancel={handleCloseDetails}
+                error={registrationError}
+                isSuccess={registrationSuccess}
+              />
+            </div>
+          </div>
+        ) : (
+          <EventDetails
+            event={selectedEvent}
+            availability={getAvailability(selectedEvent)}
+            onRegister={handleRegister}
+            onClose={handleCloseDetails}
+            isRegistered={isStudentRegistered(selectedEvent)}
+          />
+        )
+      )}
+    </div>
   )
 }
 
