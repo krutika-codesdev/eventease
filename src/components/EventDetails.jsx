@@ -23,6 +23,7 @@ function EventDetails({
   },
   onRegister = () => {},
   onClose = () => {},
+  isRegistered = false,
 }) {
   if (!event) {
     return null
@@ -34,6 +35,11 @@ function EventDetails({
     totalSeats > 0
       ? Math.min(100, Math.max(0, (availableSeats / totalSeats) * 100))
       : 0
+  const updates = Array.isArray(event.updates)
+    ? event.updates
+    : typeof event.updates === 'string'
+      ? [event.updates]
+      : []
 
   return (
     <div
@@ -90,6 +96,26 @@ function EventDetails({
             <p>{event.description || 'More event details will be available soon.'}</p>
           </div>
 
+          {event.updates && (
+            <aside className="event-updates">
+              <h3>Announcements &amp; updates</h3>
+              {updates.length > 0 && (
+                <ul>
+                  {updates.map((update, index) => {
+                    const message =
+                      typeof update === 'string'
+                        ? update
+                        : update?.message || update?.text || update?.title
+
+                    return message ? (
+                      <li key={`${message}-${index}`}>{message}</li>
+                    ) : null
+                  })}
+                </ul>
+              )}
+            </aside>
+          )}
+
           <div className="event-detail-availability">
             <div className="event-seat-status-copy">
               <span>Seat availability</span>
@@ -119,9 +145,13 @@ function EventDetails({
             className="event-modal-register"
             type="button"
             onClick={() => onRegister()}
-            disabled={availability.isFull}
+            disabled={availability.isFull || isRegistered}
           >
-            {availability.isFull ? 'Event Full' : 'Register Now'}
+            {availability.isFull
+              ? 'Event Full'
+              : isRegistered
+                ? 'Already Registered'
+                : 'Register Now'}
           </button>
         </div>
       </section>

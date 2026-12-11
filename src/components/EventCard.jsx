@@ -22,6 +22,7 @@ function EventCard({
     isFull: false,
   },
   onViewDetails = () => {},
+  isRegistered = false,
 }) {
   const totalSeats = Number(availability.totalSeats) || 0
   const availableSeats = Number(availability.availableSeats) || 0
@@ -32,12 +33,32 @@ function EventCard({
 
   return (
     <article className="event-card">
-      <div className="event-card-content">
-        <div className="event-card-labels">
-          {event.featured && <span className="event-featured-badge">Featured</span>}
-          <span className="event-category-pill">{event.category || 'Event'}</span>
+      <div className="event-card-media">
+        {event.image ? (
+          <img
+            className="event-card-image"
+            src={event.image}
+            alt={event.title || 'Event'}
+            loading="lazy"
+          />
+        ) : (
+          <div
+            className="event-card-placeholder"
+            data-category={String(event.category || '').trim().toLowerCase()}
+            aria-hidden="true"
+          >
+            <span>EventEase</span>
+          </div>
+        )}
+        <div className="event-card-visual-labels">
+          <span className="event-card-category">{event.category || 'Event'}</span>
+          {event.featured && (
+            <span className="event-featured-badge">Featured</span>
+          )}
         </div>
+      </div>
 
+      <div className="event-card-content">
         <p className="event-card-datetime">{formatEventDate(event.date)}</p>
         <h2 className="event-card-title">{event.title || 'Untitled event'}</h2>
         <dl className="event-card-details">
@@ -85,6 +106,11 @@ function EventCard({
         >
           View Details
         </button>
+        {isRegistered && (
+          <span className="event-card-registered" role="status">
+            Registered <span aria-hidden="true">✓</span>
+          </span>
+        )}
       </div>
     </article>
   )

@@ -1,4 +1,10 @@
-function Hero({ searchTerm = '', onSearchChange = () => {} }) {
+function Hero({
+  searchTerm = '',
+  onSearchChange = () => {},
+  categories = ['All'],
+  selectedCategory = 'All',
+  onCategoryChange = () => {},
+}) {
   return (
     <section className="event-hero" aria-labelledby="event-hero-title">
       <div className="event-hero-content">
@@ -19,6 +25,24 @@ function Hero({ searchTerm = '', onSearchChange = () => {} }) {
             placeholder="Search events, places, or interests"
           />
         </label>
+
+        <div
+          className="category-list"
+          role="group"
+          aria-label="Filter events by category"
+        >
+          {categories.map((category) => (
+            <button
+              className={`category-pill${selectedCategory === category ? ' is-selected' : ''}`}
+              key={category}
+              type="button"
+              onClick={() => onCategoryChange(category)}
+              aria-pressed={selectedCategory === category}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   )

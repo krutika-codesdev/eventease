@@ -1,6 +1,7 @@
 function Navbar({
-  onMyRegistrations = () => {},
+  activeView = 'events',
   onHome = () => {},
+  onMyRegistrations = () => {},
   registrationCount = 0,
 }) {
   return (
@@ -20,12 +21,23 @@ function Navbar({
 
         <nav className="navbar-links" aria-label="Main navigation">
           <button
-            className="navbar-link"
+            className={`navbar-link${activeView === 'events' ? ' is-active' : ''}`}
+            type="button"
+            onClick={() => onHome()}
+            aria-current={activeView === 'events' ? 'page' : undefined}
+          >
+            Browse Events
+          </button>
+          <button
+            className={`navbar-link${activeView === 'registrations' ? ' is-active' : ''}`}
             type="button"
             onClick={() => onMyRegistrations()}
+            aria-current={activeView === 'registrations' ? 'page' : undefined}
           >
             <span>My Registrations</span>
-            <span className="navbar-badge">{registrationCount}</span>
+            {registrationCount > 0 && (
+              <span className="navbar-badge">{registrationCount}</span>
+            )}
           </button>
         </nav>
       </div>

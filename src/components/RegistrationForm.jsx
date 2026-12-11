@@ -15,9 +15,41 @@ function formatEventDate(date) {
       }).format(parsedDate)
 }
 
-function RegistrationForm({ event = {}, onSubmit = () => {}, onCancel = () => {} }) {
+function RegistrationForm({
+  event = {},
+  onSubmit = () => {},
+  onCancel = () => {},
+  error = '',
+  isSuccess = false,
+}) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+
+  if (isSuccess) {
+    return (
+      <section
+        className="registration-panel registration-success"
+        aria-live="polite"
+      >
+        <span className="registration-success-mark" aria-hidden="true">
+          ✓
+        </span>
+        <p className="registration-eyebrow">Registration complete</p>
+        <h2>You’re all set!</h2>
+        <p>
+          Your registration for <strong>{event.title || 'this event'}</strong> is
+          confirmed.
+        </p>
+        <button
+          className="registration-primary-button"
+          type="button"
+          onClick={() => onCancel()}
+        >
+          Done / Close
+        </button>
+      </section>
+    )
+  }
 
   function handleSubmit(submitEvent) {
     submitEvent.preventDefault()
@@ -40,6 +72,12 @@ function RegistrationForm({ event = {}, onSubmit = () => {}, onCancel = () => {}
           </div>
         </dl>
       </div>
+
+      {error && (
+        <div className="registration-error" role="alert">
+          {error}
+        </div>
+      )}
 
       <form className="registration-form" onSubmit={handleSubmit}>
         <label>

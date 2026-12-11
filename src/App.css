@@ -1257,6 +1257,109 @@
   }
 }
 
+.event-card-media {
+  min-height: 180px;
+  isolation: isolate;
+}
+
+.event-card-image {
+  position: absolute;
+  inset: 0;
+}
+
+.event-card-placeholder[data-category="tech"],
+.event-card-placeholder[data-category="technology"] {
+  background:
+    radial-gradient(circle at 74% 20%, rgb(255 255 255 / 28%), transparent 25%),
+    linear-gradient(135deg, #38bdf8, #4f46e5 58%, #312e81);
+}
+
+.event-card-placeholder[data-category="music"] {
+  background:
+    radial-gradient(circle at 74% 20%, rgb(255 255 255 / 30%), transparent 25%),
+    linear-gradient(135deg, #fb7185, #a21caf 58%, #4c1d95);
+}
+
+.event-card-placeholder[data-category="workshop"] {
+  background:
+    radial-gradient(circle at 74% 20%, rgb(255 255 255 / 30%), transparent 25%),
+    linear-gradient(135deg, #fbbf24, #ea580c 58%, #7c2d12);
+}
+
+.event-card-placeholder[data-category="sports"] {
+  background:
+    radial-gradient(circle at 74% 20%, rgb(255 255 255 / 28%), transparent 25%),
+    linear-gradient(135deg, #34d399, #059669 58%, #064e3b);
+}
+
+.event-card-placeholder span {
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  letter-spacing: -0.07em;
+}
+
+.event-card-visual-labels {
+  position: absolute;
+  z-index: 1;
+  inset: 14px 14px auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.event-card-category {
+  position: static;
+  flex: 0 1 auto;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-card-visual-labels .event-featured-badge {
+  flex: 0 0 auto;
+}
+
+.event-card-registered {
+  width: fit-content;
+  margin: 10px auto 0;
+}
+
+.registration-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-left: 4px solid #dc2626;
+  box-shadow: 0 4px 12px rgb(185 28 28 / 7%);
+}
+
+.registration-success {
+  padding-top: 44px;
+  padding-bottom: 44px;
+}
+
+.registration-success h2 {
+  margin-top: 8px;
+}
+
+.registration-success .registration-primary-button {
+  min-width: 150px;
+}
+
+@media (max-width: 640px) {
+  .event-card-media {
+    min-height: 160px;
+  }
+
+  .event-card-visual-labels {
+    inset: 11px 11px auto;
+  }
+
+  .navbar-links {
+    flex-shrink: 0;
+  }
+}
+
 .navbar-link {
   position: relative;
 }
