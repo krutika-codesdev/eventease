@@ -14,6 +14,37 @@ export function registerForEvent(event, student) {
   const name = student.name.trim();
   const email = student.email.trim().toLowerCase();
 
+  
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return {
+        success: false,
+        message: "Please enter a valid email address."
+    };
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const deadline = new Date(`${event.deadline}T00:00:00`);
+
+  if (today > deadline) {
+    return {
+        success: false,
+        message: "Registration deadline has passed."
+    };
+  }
+
+  const registeredCount = registrations.filter(
+    (registration) => registration.eventId === event.id
+  ).length;
+
+  if (registeredCount >= event.seats) {
+    return {
+        success: false,
+        message: "Sorry, this event is fully booked."
+    };
+  }
+
   if (!name || !email) {
     return {
       success: false,
