@@ -24,6 +24,16 @@ function EventCard({
   onViewDetails = () => {},
   isRegistered = false,
 }) {
+  const categoryName = String(event.category || '').trim().toLowerCase()
+  const visualCategory = categoryName.includes('competition')
+    ? 'competition'
+    : categoryName.includes('workshop')
+      ? 'workshop'
+      : categoryName.includes('cultural')
+        ? 'cultural'
+        : categoryName.includes('college')
+          ? 'college-event'
+          : 'general'
   const totalSeats = Number(availability.totalSeats) || 0
   const availableSeats = Number(availability.availableSeats) || 0
   const availablePercent =
@@ -44,10 +54,10 @@ function EventCard({
         ) : (
           <div
             className="event-card-placeholder"
-            data-category={String(event.category || '').trim().toLowerCase()}
+            data-category={visualCategory}
             aria-hidden="true"
           >
-            <span>EventEase</span>
+            <span className="event-placeholder-art" />
           </div>
         )}
         <div className="event-card-visual-labels">
@@ -99,18 +109,20 @@ function EventCard({
           )}
         </div>
 
-        <button
-          className="event-card-button"
-          type="button"
-          onClick={() => onViewDetails(event)}
-        >
-          View Details
-        </button>
-        {isRegistered && (
-          <span className="event-card-registered" role="status">
-            Registered <span aria-hidden="true">✓</span>
-          </span>
-        )}
+        <div className="event-card-actions">
+          <button
+            className="event-card-button"
+            type="button"
+            onClick={() => onViewDetails(event)}
+          >
+            View Details
+          </button>
+          {isRegistered && (
+            <span className="event-card-registered" role="status">
+              Registered <span aria-hidden="true">✓</span>
+            </span>
+          )}
+        </div>
       </div>
     </article>
   )
