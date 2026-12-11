@@ -120,6 +120,49 @@ input:focus-visible {
   gap: 6px;
 }
 
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 11px 6px 7px;
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-pill);
+  background: var(--color-card);
+  color: var(--color-slate-700);
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 650;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.theme-toggle-icon {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ecefe8;
+  color: var(--color-primary);
+  font-size: 1rem;
+  line-height: 1;
+}
+
 .navbar-link {
   min-height: 40px;
   gap: 8px;
@@ -1208,6 +1251,7 @@ input:focus-visible {
 
 .navbar-brand:focus-visible,
 .navbar-link:focus-visible,
+.theme-toggle:focus-visible,
 .category-pill:focus-visible,
 .event-card-button:focus-visible,
 .event-modal-close:focus-visible,
@@ -1239,9 +1283,11 @@ input:focus-visible {
 
 @media (max-width: 700px) {
   .navbar-inner {
+    flex-wrap: wrap;
     width: calc(100% - 32px);
-    min-height: 66px;
-    gap: 10px;
+    min-height: 0;
+    gap: 2px 10px;
+    padding: 8px 0 10px;
   }
 
   .navbar-brand {
@@ -1258,11 +1304,28 @@ input:focus-visible {
     gap: 2px;
   }
 
+  .navbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
   .navbar-link {
     min-height: 38px;
     gap: 6px;
     padding: 7px 9px;
     font-size: 0.78rem;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    min-height: 36px;
+    justify-content: center;
+    padding: 4px;
+  }
+
+  .theme-toggle-label {
+    display: none;
   }
 
   .category-list {
@@ -1472,4 +1535,335 @@ input:focus-visible {
     margin: 44px auto;
     padding: 34px 20px;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #a9bd9d;
+  --color-primary-hover: #bdd0b1;
+  --color-page: #191c18;
+  --color-card: #222620;
+  --color-slate-900: #f0f1eb;
+  --color-slate-800: #e0e3db;
+  --color-slate-700: #c9cec3;
+  --color-slate-600: #adb4a7;
+  --color-slate-500: #929a8d;
+  --color-slate-400: #747d70;
+  --color-slate-200: #383e35;
+  --color-slate-100: #2b3029;
+  --shadow-card: 0 10px 28px rgb(0 0 0 / 22%);
+  background: var(--color-page);
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .app-shell {
+  background: var(--color-page);
+}
+
+:root[data-theme="dark"] button:focus-visible,
+:root[data-theme="dark"] input:focus-visible,
+:root[data-theme="dark"] .navbar-brand:focus-visible,
+:root[data-theme="dark"] .navbar-link:focus-visible,
+:root[data-theme="dark"] .theme-toggle:focus-visible,
+:root[data-theme="dark"] .category-pill:focus-visible,
+:root[data-theme="dark"] .event-card-button:focus-visible,
+:root[data-theme="dark"] .event-modal-close:focus-visible,
+:root[data-theme="dark"] .event-modal-register:focus-visible,
+:root[data-theme="dark"] .registration-primary-button:focus-visible,
+:root[data-theme="dark"] .registration-secondary-button:focus-visible,
+:root[data-theme="dark"] .registration-cancel-button:focus-visible,
+:root[data-theme="dark"] .events-empty button:focus-visible {
+  outline-color: rgb(169 189 157 / 55%);
+}
+
+:root[data-theme="dark"] .app-navbar {
+  border-bottom-color: var(--color-slate-200);
+  background: rgb(34 38 32 / 94%);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 18%);
+}
+
+:root[data-theme="dark"] .navbar-brand-mark,
+:root[data-theme="dark"] .navbar-badge {
+  color: #20251d;
+}
+
+:root[data-theme="dark"] .navbar-link:hover {
+  background: #2d342b;
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .navbar-link.is-active,
+:root[data-theme="dark"] .theme-toggle-icon {
+  background: #30382d;
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  border-color: var(--color-slate-200);
+  background: var(--color-card);
+  color: var(--color-slate-700);
+}
+
+:root[data-theme="dark"] .theme-toggle:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .event-hero {
+  background: linear-gradient(180deg, #242922 0%, var(--color-page) 100%);
+}
+
+:root[data-theme="dark"] .event-hero-eyebrow,
+:root[data-theme="dark"] .registration-eyebrow,
+:root[data-theme="dark"] .category-pill {
+  border-color: var(--color-slate-200);
+  background: #252b24;
+  color: var(--color-slate-600);
+}
+
+:root[data-theme="dark"] .category-pill:hover {
+  border-color: #66745d;
+  background: #30382d;
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .category-pill.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #20251d;
+}
+
+:root[data-theme="dark"] .event-search,
+:root[data-theme="dark"] .event-card,
+:root[data-theme="dark"] .event-modal,
+:root[data-theme="dark"] .registration-modal,
+:root[data-theme="dark"] .registration-panel,
+:root[data-theme="dark"] .registration-ticket,
+:root[data-theme="dark"] .registrations-empty {
+  border-color: var(--color-slate-200);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card);
+}
+
+:root[data-theme="dark"] .event-search {
+  box-shadow: 0 7px 20px rgb(0 0 0 / 16%);
+}
+
+:root[data-theme="dark"] .event-search:focus-within {
+  box-shadow: 0 0 0 3px rgb(169 189 157 / 17%);
+}
+
+:root[data-theme="dark"] .event-search-icon {
+  border-color: #929a8d;
+}
+
+:root[data-theme="dark"] .event-search-icon::after {
+  background: #929a8d;
+}
+
+:root[data-theme="dark"] .event-search input::placeholder,
+:root[data-theme="dark"] .registration-form input::placeholder {
+  color: var(--color-slate-500);
+}
+
+:root[data-theme="dark"] .event-card {
+  box-shadow: 0 3px 14px rgb(0 0 0 / 15%);
+}
+
+:root[data-theme="dark"] .event-card:hover {
+  box-shadow: 0 12px 28px rgb(0 0 0 / 28%);
+}
+
+:root[data-theme="dark"] .event-card-placeholder {
+  background:
+    radial-gradient(ellipse at 75% 15%, rgb(226 234 216 / 13%), transparent 36%),
+    linear-gradient(135deg, #344033, #273229);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="competition"] {
+  background:
+    radial-gradient(ellipse at 75% 15%, rgb(226 234 216 / 13%), transparent 36%),
+    linear-gradient(135deg, #33443a, #26352e);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="workshop"] {
+  background:
+    radial-gradient(ellipse at 75% 15%, rgb(226 234 216 / 13%), transparent 36%),
+    linear-gradient(135deg, #444033, #34352a);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="cultural"] {
+  background:
+    radial-gradient(ellipse at 75% 15%, rgb(226 234 216 / 13%), transparent 36%),
+    linear-gradient(135deg, #493a32, #382d29);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="college-event"] {
+  background:
+    radial-gradient(ellipse at 75% 15%, rgb(226 234 216 / 13%), transparent 36%),
+    linear-gradient(135deg, #3e4035, #303329);
+}
+
+:root[data-theme="dark"] .event-placeholder-art {
+  border-color: rgb(222 231 211 / 22%);
+  background: rgb(231 238 221 / 9%);
+  box-shadow:
+    0 18px 36px rgb(0 0 0 / 12%),
+    inset 0 0 0 14px rgb(231 238 221 / 7%);
+}
+
+:root[data-theme="dark"] .event-placeholder-art::before {
+  border-color: rgb(222 231 211 / 26%);
+  background: rgb(222 231 211 / 13%);
+}
+
+:root[data-theme="dark"] .event-placeholder-art::after {
+  border-color: rgb(222 231 211 / 22%);
+  background: rgb(231 238 221 / 14%);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="cultural"] .event-placeholder-art::before {
+  border-color: rgb(222 231 211 / 20%);
+  background: transparent;
+}
+
+:root[data-theme="dark"] .event-card-category,
+:root[data-theme="dark"] .event-featured-badge {
+  border-color: rgb(34 38 32 / 55%);
+  background: rgb(34 38 32 / 90%);
+  color: var(--color-slate-800);
+}
+
+:root[data-theme="dark"] .event-featured-badge,
+:root[data-theme="dark"] .event-category-pill {
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .event-category-pill {
+  border-color: #424a3e;
+  background: #2d342b;
+}
+
+:root[data-theme="dark"] .event-seat-progress {
+  background: #343a32;
+}
+
+:root[data-theme="dark"] .event-full-badge {
+  border-color: #60443b;
+  background: #392b27;
+  color: #e0a998;
+}
+
+:root[data-theme="dark"] .event-card-button,
+:root[data-theme="dark"] .event-modal-register,
+:root[data-theme="dark"] .registration-primary-button {
+  color: #20251d;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 20%);
+}
+
+:root[data-theme="dark"] .event-card-registered {
+  border-color: #45523e;
+  background: #2b3528;
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .event-modal-close {
+  border-color: var(--color-slate-200);
+  background: #2b3029;
+  color: var(--color-slate-700);
+}
+
+:root[data-theme="dark"] .event-modal-close:hover {
+  background: #343a32;
+  color: var(--color-slate-900);
+}
+
+:root[data-theme="dark"] .event-updates {
+  border-color: #454435;
+  background: #2c2d25;
+}
+
+:root[data-theme="dark"] .event-detail-availability {
+  border-color: var(--color-slate-200);
+  background: #1e221d;
+}
+
+:root[data-theme="dark"] .event-modal-register:disabled {
+  border-color: var(--color-slate-200);
+  background: #343a32;
+  color: var(--color-slate-500);
+}
+
+:root[data-theme="dark"] .registration-form input {
+  border-color: #42483f;
+  background: #1c201b;
+  color: var(--color-slate-900);
+}
+
+:root[data-theme="dark"] .registration-form input:focus {
+  box-shadow: 0 0 0 3px rgb(169 189 157 / 16%);
+}
+
+:root[data-theme="dark"] .registration-secondary-button,
+:root[data-theme="dark"] .registration-cancel-button {
+  border-color: #42483f;
+  background: #292e27;
+  color: var(--color-slate-700);
+}
+
+:root[data-theme="dark"] .registration-secondary-button:hover {
+  border-color: #5a6255;
+  background: #343a32;
+}
+
+:root[data-theme="dark"] .registration-error {
+  border-color: #60443b;
+  border-left-color: #d38670;
+  background: #392b27;
+  color: #efb5a2;
+}
+
+:root[data-theme="dark"] .registration-success-mark,
+:root[data-theme="dark"] .registrations-empty-mark {
+  border-color: #45523e;
+  background: #2b3528;
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .registration-ticket-accent {
+  background: linear-gradient(180deg, #74866a, var(--color-primary));
+}
+
+:root[data-theme="dark"] .registration-attendee {
+  border-left-color: var(--color-slate-200);
+}
+
+:root[data-theme="dark"] .registration-ticket-footer {
+  border-top-color: var(--color-slate-200);
+  background: #1e221d;
+}
+
+:root[data-theme="dark"] .registration-cancel-button {
+  border-color: #60443b;
+  color: #e0a998;
+}
+
+:root[data-theme="dark"] .registration-cancel-button:hover {
+  border-color: #805548;
+  background: #392b27;
+}
+
+:root[data-theme="dark"] .events-empty {
+  border-color: #454b41;
+  background: rgb(34 38 32 / 72%);
+}
+
+:root[data-theme="dark"] .events-empty button {
+  border-color: #45523e;
+  background: #2b3528;
+  color: var(--color-primary);
+}
+
+:root[data-theme="dark"] .events-empty button:hover {
+  background: #354130;
 }
