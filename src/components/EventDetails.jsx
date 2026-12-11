@@ -1,40 +1,44 @@
-import { useEffect } from 'react'
+function formatEventDate(date) {
+  if (!date) {
+    return 'To be announced'
+  }
+
+  const parsedDate = new Date(`${date}T00:00:00`)
+  return Number.isNaN(parsedDate.getTime())
+    ? date
+    : new Intl.DateTimeFormat(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      }).format(parsedDate)
+}
 
 function EventDetails({
   event = null,
+  availability = {
+    totalSeats: 0,
+    registeredCount: 0,
+    availableSeats: 0,
+    isFull: false,
+  },
+  onRegister = () => {},
   onClose = () => {},
-  onRegisterClick = () => {},
-  isRegistered = false,
 }) {
-  useEffect(() => {
-    if (!event) {
-      return undefined
-    }
-
-    function handleKeyDown(keyEvent) {
-      if (keyEvent.key === 'Escape') {
-        onClose()
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [event, onClose])
-
   if (!event) {
     return null
   }
 
-  const image = event.image || event.imageUrl
-  const title = event.title || 'Untitled event'
-  const spotsLeft =
-    event.spotsLeft ?? event.spotsRemaining ?? event.availableSpots ?? event.spots
-  const updates = Array.isArray(event.updates) ? event.updates : [event.updates]
+  const totalSeats = Number(availability.totalSeats) || 0
+  const availableSeats = Number(availability.availableSeats) || 0
+  const availablePercent =
+    totalSeats > 0
+      ? Math.min(100, Math.max(0, (availableSeats / totalSeats) * 100))
+      : 0
 
   return (
     <div
       className="event-modal-backdrop"
-      onClick={onClose}
+      onClick={() => onClose()}
       role="presentation"
     >
       <section
@@ -47,41 +51,37 @@ function EventDetails({
         <button
           className="event-modal-close"
           type="button"
-          onClick={onClose}
+          onClick={() => onClose()}
           aria-label="Close event details"
         >
           ×
         </button>
 
-        <div className="event-modal-media">
-          {image ? (
-            <img src={image} alt={title} />
-          ) : (
-            <div className="event-modal-placeholder" aria-label="Event image unavailable">
-              <span aria-hidden="true">E</span>
-            </div>
-          )}
-          <span className="event-modal-category">{event.category || 'Event'}</span>
-        </div>
-
         <div className="event-modal-content">
-          <h2 id="event-modal-title">{title}</h2>
+          <div className="event-modal-labels">
+            {event.featured && (
+              <span className="event-featured-badge">Featured</span>
+            )}
+            <span className="event-category-pill">{event.category || 'Event'}</span>
+          </div>
+          <h2 id="event-modal-title">{event.title || 'Untitled event'}</h2>
+
           <dl className="event-modal-facts">
             <div>
               <dt>Date</dt>
-              <dd>{event.date || 'To be announced'}</dd>
+              <dd>{formatEventDate(event.date)}</dd>
             </div>
             <div>
-              <dt>Time</dt>
-              <dd>{event.time || 'To be announced'}</dd>
+              <dt>Venue</dt>
+              <dd>{event.venue || 'To be announced'}</dd>
             </div>
             <div>
-              <dt>Location</dt>
-              <dd>{event.location || 'To be announced'}</dd>
+              <dt>Organizer</dt>
+              <dd>{event.organizer || 'To be announced'}</dd>
             </div>
             <div>
-              <dt>Spots left</dt>
-              <dd>{spotsLeft ?? '—'}</dd>
+              <dt>Registration deadline</dt>
+              <dd>{formatEventDate(event.deadline)}</dd>
             </div>
           </dl>
 
@@ -90,29 +90,38 @@ function EventDetails({
             <p>{event.description || 'More event details will be available soon.'}</p>
           </div>
 
-          {event.updates && (
-            <aside className="event-updates">
-              <h3>Announcements &amp; updates</h3>
-              <ul>
-                {updates.map((update, index) => {
-                  const message =
-                    typeof update === 'string'
-                      ? update
-                      : update?.message || update?.text || update?.title
-
-                  return message ? <li key={`${message}-${index}`}>{message}</li> : null
-                })}
-              </ul>
-            </aside>
-          )}
+          <div className="event-detail-availability">
+            <div className="event-seat-status-copy">
+              <span>Seat availability</span>
+              {availability.isFull ? (
+                <span className="event-full-badge" role="status">
+                  Full
+                </span>
+              ) : (
+                <strong>
+                  {availableSeats} of {totalSeats} available
+                </strong>
+              )}
+            </div>
+            <div
+              className="event-seat-progress"
+              role="progressbar"
+              aria-label="Available seats"
+              aria-valuemin="0"
+              aria-valuemax={totalSeats}
+              aria-valuenow={availableSeats}
+            >
+              <span style={{ width: `${availablePercent}%` }} />
+            </div>
+          </div>
 
           <button
             className="event-modal-register"
             type="button"
-            onClick={() => onRegisterClick(event)}
-            disabled={isRegistered}
+            onClick={() => onRegister()}
+            disabled={availability.isFull}
           >
-            {isRegistered ? 'Already Registered' : 'Register Now'}
+            {availability.isFull ? 'Event Full' : 'Register Now'}
           </button>
         </div>
       </section>

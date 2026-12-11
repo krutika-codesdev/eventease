@@ -1256,3 +1256,213 @@
     padding: 36px 20px;
   }
 }
+
+.navbar-link {
+  position: relative;
+}
+
+.event-card-labels,
+.event-modal-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-featured-badge,
+.event-category-pill,
+.event-full-badge {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.event-featured-badge {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.event-category-pill {
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  color: var(--color-primary);
+}
+
+.event-card-datetime {
+  margin-top: 18px;
+}
+
+.event-card-details {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+
+.event-card-details dt,
+.registration-event-summary dt {
+  margin-bottom: 3px;
+  color: var(--color-slate-500);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.event-card-details dd,
+.registration-event-summary dd {
+  margin: 0;
+  color: var(--color-slate-700);
+  font-size: 0.9rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.event-seat-status {
+  display: grid;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.event-seat-status-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-slate-600);
+  font-size: 0.82rem;
+}
+
+.event-seat-status-copy strong {
+  color: var(--color-slate-800, #1e293b);
+  font-size: 0.88rem;
+}
+
+.event-seat-status-copy strong span {
+  color: var(--color-slate-500);
+  font-weight: 500;
+}
+
+.event-seat-progress {
+  height: 7px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-slate-100);
+}
+
+.event-seat-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #818cf8, var(--color-primary));
+  transition: width 180ms ease;
+}
+
+.event-full-badge {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.event-card-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.event-modal-content > h2 {
+  margin-top: 16px;
+}
+
+.event-modal-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.event-detail-availability {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 16px;
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--radius-md);
+  background: #fcfdff;
+}
+
+.registration-event-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  margin: 18px 0 0;
+}
+
+.registration-ticket-info > .event-category-pill {
+  margin-bottom: 10px;
+}
+
+.registration-ticket-info h3 {
+  margin-bottom: 0;
+}
+
+.registration-ticket-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.registration-attendee p {
+  margin-top: 5px;
+}
+
+.registration-ticket-footer {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .event-card-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .event-modal-facts {
+    gap: 15px 16px;
+  }
+
+  .event-detail-availability {
+    margin-top: 22px;
+  }
+
+  .registration-event-summary {
+    gap: 12px;
+  }
+
+  .registration-ticket-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .event-card-details {
+    grid-template-columns: 1fr;
+  }
+
+  .event-card-datetime {
+    margin-top: 14px;
+  }
+
+  .event-modal-facts {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .event-modal-content > h2 {
+    padding-right: 28px;
+  }
+
+  .registration-event-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-ticket-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}

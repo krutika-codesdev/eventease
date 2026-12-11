@@ -1,6 +1,6 @@
 function Navbar({
-  activeTab = 'events',
-  onTabChange = () => {},
+  onMyRegistrations = () => {},
+  onHome = () => {},
   registrationCount = 0,
 }) {
   return (
@@ -9,7 +9,7 @@ function Navbar({
         <button
           className="navbar-brand"
           type="button"
-          onClick={() => onTabChange('events')}
+          onClick={() => onHome()}
           aria-label="EventEase home"
         >
           <span className="navbar-brand-mark" aria-hidden="true">
@@ -20,18 +20,9 @@ function Navbar({
 
         <nav className="navbar-links" aria-label="Main navigation">
           <button
-            className={`navbar-link${activeTab === 'events' ? ' is-active' : ''}`}
+            className="navbar-link"
             type="button"
-            onClick={() => onTabChange('events')}
-            aria-current={activeTab === 'events' ? 'page' : undefined}
-          >
-            Browse Events
-          </button>
-          <button
-            className={`navbar-link${activeTab === 'registrations' ? ' is-active' : ''}`}
-            type="button"
-            onClick={() => onTabChange('registrations')}
-            aria-current={activeTab === 'registrations' ? 'page' : undefined}
+            onClick={() => onMyRegistrations()}
           >
             <span>My Registrations</span>
             <span className="navbar-badge">{registrationCount}</span>
