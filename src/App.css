@@ -234,6 +234,27 @@ input:focus-visible {
   text-align: center;
 }
 
+/* Smooth transition from the hero into the events section */
+.event-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 110px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--color-page) 45%, transparent) 45%,
+    var(--color-page) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.event-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
 .event-hero-content {
   width: min(100%, 820px);
   margin: 0 auto;
