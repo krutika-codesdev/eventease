@@ -1,22 +1,42 @@
 :root {
-  --color-primary: #5b6d55;
-  --color-primary-hover: #465840;
-  --color-page: #f7f5ef;
-  --color-card: #fffefa;
-  --color-slate-900: #292c27;
-  --color-slate-800: #383d36;
-  --color-slate-700: #484d45;
-  --color-slate-600: #62665e;
-  --color-slate-500: #7b7e76;
-  --color-slate-400: #a4a49a;
-  --color-slate-200: #e6e3da;
-  --color-slate-100: #f0eee7;
+  --color-primary: #28583e;
+  --color-primary-hover: #1f4632;
+  --color-on-primary: #fffaf0;
+  --color-page: #f6f1e6;
+  --color-card: #fffdf7;
+  --color-slate-900: #28271f;
+  --color-slate-800: #39372c;
+  --color-slate-700: #514e40;
+  --color-slate-600: #696454;
+  --color-slate-500: #807b68;
+  --color-slate-400: #a59c86;
+  --color-slate-200: #e2d8c6;
+  --color-slate-100: #f0e9db;
+  --color-terracotta: #91432f;
+  --color-terracotta-surface: #f4e3d9;
+  --color-terracotta-border: #d7a38c;
+  --color-gold: #80580e;
+  --color-gold-surface: #f4df9c;
+  --color-gold-border: #d5ad4f;
+  --color-sage: #536a45;
+  --category-competition-text: #24583d;
+  --category-competition-bg: #e1eee1;
+  --category-competition-border: #8eaf91;
+  --category-workshop-text: #75500f;
+  --category-workshop-bg: #f7e9c2;
+  --category-workshop-border: #d3ac51;
+  --category-cultural-text: #873e2b;
+  --category-cultural-bg: #f4e0d4;
+  --category-cultural-border: #cf9578;
+  --category-college-text: #4b6339;
+  --category-college-bg: #e7eddc;
+  --category-college-border: #a7b88c;
   --radius-sm: 0.6rem;
   --radius-md: 0.8rem;
   --radius-lg: 1rem;
   --radius-xl: 1.35rem;
   --radius-pill: 9999px;
-  --shadow-card: 0 10px 28px rgb(46 44 36 / 6%);
+  --shadow-card: 0 10px 28px rgb(63 46 27 / 8%);
 }
 
 body {
@@ -32,7 +52,7 @@ button {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid rgb(91 109 85 / 35%);
+  outline: 3px solid rgb(40 88 62 / 42%);
   outline-offset: 3px;
 }
 
@@ -107,7 +127,7 @@ input:focus-visible {
   place-items: center;
   border-radius: 10px;
   background: var(--color-primary);
-  color: #fffefa;
+  color: var(--color-on-primary);
   font-size: 1rem;
   font-weight: 750;
   letter-spacing: 0;
@@ -157,7 +177,7 @@ input:focus-visible {
   height: 26px;
   place-items: center;
   border-radius: 50%;
-  background: #ecefe8;
+  background: #e6eadb;
   color: var(--color-primary);
   font-size: 1rem;
   line-height: 1;
@@ -171,12 +191,12 @@ input:focus-visible {
 }
 
 .navbar-link:hover {
-  background: #f0eee7;
+  background: #ebe3d3;
   color: var(--color-primary);
 }
 
 .navbar-link.is-active {
-  background: #ecefe8;
+  background: #e4ebdf;
   color: var(--color-primary);
 }
 
@@ -188,7 +208,7 @@ input:focus-visible {
   place-items: center;
   border-radius: var(--radius-pill);
   background: var(--color-primary);
-  color: #fffefa;
+  color: var(--color-on-primary);
   font-size: 0.7rem;
   font-weight: 750;
   line-height: 1;
@@ -198,7 +218,7 @@ input:focus-visible {
   position: relative;
   overflow: hidden;
   padding: clamp(58px, 8vw, 100px) 24px clamp(48px, 6vw, 72px);
-  background: linear-gradient(180deg, #f1efe7 0%, var(--color-page) 100%);
+  background: linear-gradient(180deg, #eee5d3 0%, var(--color-page) 100%);
   text-align: center;
 }
 
@@ -214,9 +234,9 @@ input:focus-visible {
   align-items: center;
   margin-bottom: 15px;
   padding: 6px 11px;
-  border: 1px solid #dfe3d8;
+  border: 1px solid #c9d4bd;
   border-radius: var(--radius-pill);
-  background: #ecefe8;
+  background: #e6eadb;
   color: var(--color-primary);
   font-size: 0.69rem;
   font-weight: 750;
@@ -251,10 +271,10 @@ input:focus-visible {
   gap: 13px;
   margin: 32px auto 0;
   padding: 0 19px;
-  border: 1px solid #e3e0d7;
+  border: 1px solid #ddcfb8;
   border-radius: var(--radius-lg);
   background: var(--color-card);
-  box-shadow: 0 7px 20px rgb(46 44 36 / 5%);
+  box-shadow: 0 7px 20px rgb(63 46 27 / 7%);
   text-align: left;
   transition:
     border-color 160ms ease,
@@ -263,7 +283,7 @@ input:focus-visible {
 
 .event-search:focus-within {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgb(91 109 85 / 13%);
+  box-shadow: 0 0 0 3px rgb(40 88 62 / 18%);
 }
 
 .event-search-icon {
@@ -271,7 +291,7 @@ input:focus-visible {
   flex: 0 0 17px;
   width: 17px;
   height: 17px;
-  border: 2px solid #989a90;
+  border: 2px solid #827a66;
   border-radius: 50%;
 }
 
@@ -283,7 +303,7 @@ input:focus-visible {
   height: 2px;
   transform: rotate(45deg);
   border-radius: var(--radius-pill);
-  background: #989a90;
+  background: #827a66;
   content: "";
 }
 
@@ -301,7 +321,7 @@ input:focus-visible {
 }
 
 .event-search input::placeholder {
-  color: #92938a;
+  color: #817966;
 }
 
 .event-search input::-webkit-search-cancel-button {
@@ -320,9 +340,9 @@ input:focus-visible {
   flex: 0 0 auto;
   min-height: 38px;
   padding: 7px 16px;
-  border: 1px solid #e1ded5;
+  border: 1px solid #ddcfb8;
   border-radius: var(--radius-pill);
-  background: rgb(255 254 250 / 82%);
+  background: rgb(255 253 247 / 92%);
   color: var(--color-slate-600);
   font: inherit;
   font-size: 0.83rem;
@@ -334,15 +354,15 @@ input:focus-visible {
 }
 
 .category-pill:hover {
-  border-color: #bdc7b7;
-  background: #f0f2ec;
+  border-color: #9eb492;
+  background: #e6eadb;
   color: var(--color-primary);
 }
 
 .category-pill.is-selected {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: #fffefa;
+  color: var(--color-on-primary);
 }
 
 .events-container {
@@ -399,10 +419,10 @@ input:focus-visible {
   height: 100%;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #e7e4dc;
+  border: 1px solid #dfd4c0;
   border-radius: var(--radius-lg);
   background: var(--color-card);
-  box-shadow: 0 3px 14px rgb(46 44 36 / 4%);
+  box-shadow: 0 3px 14px rgb(63 46 27 / 6%);
   transition:
     transform 180ms ease,
     box-shadow 180ms ease;
@@ -410,7 +430,7 @@ input:focus-visible {
 
 .event-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgb(46 44 36 / 8%);
+  box-shadow: 0 12px 28px rgb(63 46 27 / 11%);
 }
 
 .event-card-media {
@@ -419,7 +439,7 @@ input:focus-visible {
   overflow: hidden;
   aspect-ratio: 1.65;
   isolation: isolate;
-  background: #eae8df;
+  background: #e8dfcc;
 }
 
 .event-card-image {
@@ -442,32 +462,32 @@ input:focus-visible {
   overflow: hidden;
   place-items: center;
   background:
-    radial-gradient(ellipse at 75% 15%, rgb(255 254 250 / 58%), transparent 36%),
-    linear-gradient(135deg, #ecebe2, #dfe2d7);
+    radial-gradient(ellipse at 75% 15%, rgb(255 250 235 / 58%), transparent 36%),
+    linear-gradient(135deg, #e8dfca, #d6ddc9);
 }
 
 .event-card-placeholder[data-category="competition"] {
   background:
-    radial-gradient(ellipse at 75% 15%, rgb(255 254 250 / 58%), transparent 36%),
-    linear-gradient(135deg, #e8ebe2, #d8dfd2);
+    radial-gradient(ellipse at 75% 15%, rgb(247 255 239 / 55%), transparent 36%),
+    linear-gradient(135deg, #d4e4d3, #a9c7aa);
 }
 
 .event-card-placeholder[data-category="workshop"] {
   background:
-    radial-gradient(ellipse at 75% 15%, rgb(255 254 250 / 58%), transparent 36%),
-    linear-gradient(135deg, #eee9dc, #e0d9c8);
+    radial-gradient(ellipse at 75% 15%, rgb(255 250 231 / 58%), transparent 36%),
+    linear-gradient(135deg, #f3e3b6, #d9b866);
 }
 
 .event-card-placeholder[data-category="cultural"] {
   background:
-    radial-gradient(ellipse at 75% 15%, rgb(255 254 250 / 58%), transparent 36%),
-    linear-gradient(135deg, #efe7dd, #e3d7c8);
+    radial-gradient(ellipse at 75% 15%, rgb(255 243 231 / 58%), transparent 36%),
+    linear-gradient(135deg, #f0d2bd, #ca8c6b);
 }
 
 .event-card-placeholder[data-category="college-event"] {
   background:
-    radial-gradient(ellipse at 75% 15%, rgb(255 254 250 / 58%), transparent 36%),
-    linear-gradient(135deg, #ebe8df, #dcd8cb);
+    radial-gradient(ellipse at 75% 15%, rgb(250 255 238 / 58%), transparent 36%),
+    linear-gradient(135deg, #e0e8ce, #a9b88a);
 }
 
 .event-placeholder-art {
@@ -475,12 +495,12 @@ input:focus-visible {
   display: block;
   width: min(52%, 190px);
   aspect-ratio: 1;
-  border: 1px solid rgb(91 109 85 / 15%);
+  border: 1px solid rgb(40 88 62 / 28%);
   border-radius: 48% 52% 43% 57%;
-  background: rgb(255 254 250 / 28%);
+  background: rgb(255 250 235 / 32%);
   box-shadow:
-    0 18px 36px rgb(63 72 56 / 8%),
-    inset 0 0 0 14px rgb(255 254 250 / 15%);
+    0 18px 36px rgb(63 46 27 / 12%),
+    inset 0 0 0 14px rgb(255 250 235 / 22%);
   transform: rotate(-12deg);
 }
 
@@ -488,7 +508,7 @@ input:focus-visible {
 .event-placeholder-art::after {
   position: absolute;
   display: block;
-  border: 1px solid rgb(91 109 85 / 22%);
+  border: 1px solid rgb(40 88 62 / 34%);
   content: "";
 }
 
@@ -498,7 +518,7 @@ input:focus-visible {
   width: 42%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgb(91 109 85 / 13%);
+  background: rgb(40 88 62 / 20%);
 }
 
 .event-placeholder-art::after {
@@ -507,7 +527,7 @@ input:focus-visible {
   width: 56%;
   height: 18%;
   border-radius: var(--radius-pill);
-  background: rgb(255 254 250 / 35%);
+  background: rgb(255 250 235 / 48%);
   transform: rotate(-18deg);
 }
 
@@ -535,8 +555,37 @@ input:focus-visible {
   top: 20%;
   right: 20%;
   width: 60%;
-  border: 9px solid rgb(91 109 85 / 13%);
+  border: 9px solid rgb(145 67 47 / 35%);
   background: transparent;
+}
+
+.event-card-placeholder[data-category="workshop"] .event-placeholder-art,
+.event-card-placeholder[data-category="workshop"] .event-placeholder-art::before,
+.event-card-placeholder[data-category="workshop"] .event-placeholder-art::after {
+  border-color: rgb(128 88 14 / 42%);
+}
+
+.event-card-placeholder[data-category="workshop"] .event-placeholder-art::before {
+  background: rgb(191 139 40 / 26%);
+}
+
+.event-card-placeholder[data-category="cultural"] .event-placeholder-art,
+.event-card-placeholder[data-category="cultural"] .event-placeholder-art::after {
+  border-color: rgb(145 67 47 / 42%);
+}
+
+.event-card-placeholder[data-category="cultural"] .event-placeholder-art::after {
+  background: rgb(181 93 60 / 24%);
+}
+
+.event-card-placeholder[data-category="college-event"] .event-placeholder-art,
+.event-card-placeholder[data-category="college-event"] .event-placeholder-art::before,
+.event-card-placeholder[data-category="college-event"] .event-placeholder-art::after {
+  border-color: rgb(83 106 69 / 42%);
+}
+
+.event-card-placeholder[data-category="college-event"] .event-placeholder-art::before {
+  background: rgb(120 145 87 / 28%);
 }
 
 .event-card-placeholder[data-category="college-event"] .event-placeholder-art {
@@ -571,10 +620,10 @@ input:focus-visible {
 
 .event-card-category,
 .event-featured-badge {
-  border: 1px solid rgb(255 254 250 / 78%);
-  background: rgb(255 254 250 / 92%);
+  border: 1px solid rgb(255 253 247 / 86%);
+  background: rgb(255 253 247 / 96%);
   color: var(--color-slate-700);
-  box-shadow: 0 2px 8px rgb(46 44 36 / 7%);
+  box-shadow: 0 2px 8px rgb(63 46 27 / 12%);
   backdrop-filter: blur(8px);
 }
 
@@ -591,8 +640,38 @@ input:focus-visible {
 }
 
 .event-category-pill {
-  border: 1px solid #dfe3d8;
-  background: #ecefe8;
+  border: 1px solid #c9d4bd;
+  background: #e6eadb;
+}
+
+.event-card-category[data-category="competition"] {
+  border-color: var(--category-competition-border);
+  background: var(--category-competition-bg);
+  color: var(--category-competition-text);
+}
+
+.event-card-category[data-category="workshop"] {
+  border-color: var(--category-workshop-border);
+  background: var(--category-workshop-bg);
+  color: var(--category-workshop-text);
+}
+
+.event-card-category[data-category="cultural"] {
+  border-color: var(--category-cultural-border);
+  background: var(--category-cultural-bg);
+  color: var(--category-cultural-text);
+}
+
+.event-card-category[data-category="college-event"] {
+  border-color: var(--category-college-border);
+  background: var(--category-college-bg);
+  color: var(--category-college-text);
+}
+
+.event-featured-badge {
+  border-color: var(--color-gold-border);
+  background: var(--color-gold-surface);
+  color: var(--color-gold);
 }
 
 .event-card-content {
@@ -630,7 +709,7 @@ input:focus-visible {
 .registration-event-summary dt,
 .registration-ticket-facts dt {
   margin-bottom: 3px;
-  color: #85867d;
+  color: #776e59;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -676,7 +755,7 @@ input:focus-visible {
   height: 6px;
   overflow: hidden;
   border-radius: var(--radius-pill);
-  background: #eeece4;
+  background: #e8dfcd;
 }
 
 .event-seat-progress > span {
@@ -688,9 +767,9 @@ input:focus-visible {
 }
 
 .event-full-badge {
-  border: 1px solid #e4d8d1;
-  background: #f3ebe6;
-  color: #795b4e;
+  border: 1px solid var(--color-terracotta-border);
+  background: var(--color-terracotta-surface);
+  color: var(--color-terracotta);
 }
 
 .event-card-actions {
@@ -711,12 +790,12 @@ input:focus-visible {
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-md);
   background: var(--color-primary);
-  color: #fffefa;
+  color: var(--color-on-primary);
   font: inherit;
   font-size: 0.84rem;
   font-weight: 680;
   text-align: center;
-  box-shadow: 0 3px 8px rgb(55 69 50 / 12%);
+  box-shadow: 0 4px 10px rgb(31 70 50 / 22%);
   transition:
     transform 160ms ease,
     background-color 160ms ease,
@@ -743,9 +822,9 @@ input:focus-visible {
   align-items: center;
   gap: 5px;
   padding: 6px 9px;
-  border: 1px solid #d8e0d2;
+  border: 1px solid #b9c9ad;
   border-radius: var(--radius-pill);
-  background: #edf1e9;
+  background: #e6eadb;
   color: var(--color-primary);
   font-size: 0.72rem;
   font-weight: 700;
@@ -768,7 +847,7 @@ input:focus-visible {
   width: min(100%, 760px);
   max-height: min(90vh, 900px);
   overflow-y: auto;
-  border: 1px solid #e7e4dc;
+  border: 1px solid #dfd4c0;
   border-radius: var(--radius-xl);
   background: var(--color-card);
   box-shadow: 0 24px 70px rgb(35 34 29 / 22%);
@@ -783,9 +862,9 @@ input:focus-visible {
   width: 40px;
   height: 40px;
   place-items: center;
-  border: 1px solid #e6e3da;
+  border: 1px solid #dfd4c0;
   border-radius: 50%;
-  background: rgb(255 254 250 / 96%);
+  background: rgb(255 253 247 / 96%);
   color: var(--color-slate-700);
   font-size: 1.65rem;
   line-height: 1;
@@ -793,7 +872,7 @@ input:focus-visible {
 }
 
 .event-modal-close:hover {
-  background: #fff;
+  background: #fffdf7;
   color: var(--color-slate-900);
 }
 
@@ -862,9 +941,9 @@ input:focus-visible {
 .event-updates {
   margin-top: 22px;
   padding: 17px 19px;
-  border: 1px solid #e5e0d2;
+  border: 1px solid #d6bd78;
   border-radius: var(--radius-md);
-  background: #f5f2e9;
+  background: #f5ecd4;
 }
 
 .event-updates ul {
@@ -879,9 +958,9 @@ input:focus-visible {
   gap: 10px;
   margin-top: 25px;
   padding: 16px;
-  border: 1px solid #e7e4dc;
+  border: 1px solid #dfd4c0;
   border-radius: var(--radius-md);
-  background: #faf9f4;
+  background: #f7f0e2;
 }
 
 .event-modal-register {
@@ -891,9 +970,9 @@ input:focus-visible {
 
 .event-modal-register:disabled {
   cursor: not-allowed;
-  border-color: #e7e4dc;
-  background: #eeece5;
-  color: #85867d;
+  border-color: #d7cebb;
+  background: #e9e1d1;
+  color: #746d5d;
   box-shadow: none;
   transform: none;
 }
@@ -903,7 +982,7 @@ input:focus-visible {
   width: min(100%, 600px);
   max-height: min(90vh, 900px);
   overflow-y: auto;
-  border: 1px solid #e7e4dc;
+  border: 1px solid #dfd4c0;
   border-radius: var(--radius-xl);
   background: var(--color-card);
   box-shadow: 0 24px 70px rgb(35 34 29 / 22%);
@@ -925,7 +1004,7 @@ input:focus-visible {
   width: min(100% - 40px, 560px);
   margin: 44px auto;
   padding: 34px;
-  border: 1px solid #e7e4dc;
+  border: 1px solid #dfd4c0;
   border-radius: var(--radius-xl);
   background: var(--color-card);
   box-shadow: var(--shadow-card);
@@ -984,22 +1063,22 @@ input:focus-visible {
   width: 100%;
   min-height: 47px;
   padding: 10px 13px;
-  border: 1px solid #e2dfd6;
+  border: 1px solid #d9cdb7;
   border-radius: var(--radius-sm);
   outline: 0;
-  background: #fffefa;
+  background: #fffdf7;
   color: var(--color-slate-900);
   font: inherit;
   font-weight: 400;
 }
 
 .registration-form input::placeholder {
-  color: #92938a;
+  color: #817966;
 }
 
 .registration-form input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgb(91 109 85 / 14%);
+  box-shadow: 0 0 0 3px rgb(40 88 62 / 18%);
 }
 
 .registration-actions {
@@ -1016,9 +1095,9 @@ input:focus-visible {
   align-items: center;
   justify-content: center;
   padding: 9px 14px;
-  border: 1px solid #dfdcd2;
+  border: 1px solid #d9cdb7;
   border-radius: var(--radius-md);
-  background: #faf9f4;
+  background: #f8f2e7;
   color: var(--color-slate-700);
   font: inherit;
   font-size: 0.84rem;
@@ -1030,18 +1109,18 @@ input:focus-visible {
 }
 
 .registration-secondary-button:hover {
-  border-color: #cbc9bf;
-  background: #f0eee7;
+  border-color: #b8a98c;
+  background: #eee5d3;
 }
 
 .registration-error {
   margin-bottom: 19px;
   padding: 12px 14px;
-  border: 1px solid #ead4cc;
-  border-left: 4px solid #ad6452;
+  border: 1px solid #d8a58d;
+  border-left: 4px solid var(--color-terracotta);
   border-radius: var(--radius-sm);
-  background: #f8efeb;
-  color: #844b3e;
+  background: #f5e6dc;
+  color: #7d3525;
   font-size: 0.88rem;
   line-height: 1.5;
 }
@@ -1061,9 +1140,9 @@ input:focus-visible {
   height: 62px;
   place-items: center;
   margin: 0 auto 18px;
-  border: 1px solid #dce3d7;
+  border: 1px solid #b9c9ad;
   border-radius: 50%;
-  background: #edf1e9;
+  background: #e6eadb;
   color: var(--color-primary);
   font-size: 1.9rem;
   font-weight: 700;
@@ -1090,10 +1169,10 @@ input:focus-visible {
 
 .registration-ticket {
   overflow: hidden;
-  border: 1px solid #e7e4dc;
+  border: 1px solid #dfd4c0;
   border-radius: var(--radius-lg);
   background: var(--color-card);
-  box-shadow: 0 3px 14px rgb(46 44 36 / 4%);
+  box-shadow: 0 3px 14px rgb(63 46 27 / 6%);
 }
 
 .registration-ticket-main {
@@ -1105,7 +1184,7 @@ input:focus-visible {
 
 .registration-ticket-accent {
   border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, #8b9b82, var(--color-primary));
+  background: linear-gradient(180deg, #c18b3f, var(--color-primary));
 }
 
 .registration-ticket-info,
@@ -1134,7 +1213,7 @@ input:focus-visible {
 
 .registration-attendee {
   padding-left: 21px;
-  border-left: 1px solid #e8e5dd;
+  border-left: 1px solid #dfd4c0;
   color: var(--color-slate-700);
   font-size: 0.87rem;
   overflow-wrap: anywhere;
@@ -1146,7 +1225,7 @@ input:focus-visible {
 
 .registration-attendee-heading {
   margin-bottom: 5px;
-  color: var(--color-primary);
+  color: var(--color-sage);
   font-size: 0.72rem;
   font-weight: 750;
   letter-spacing: 0.08em;
@@ -1166,8 +1245,8 @@ input:focus-visible {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 23px;
-  border-top: 1px solid #efede6;
-  background: #faf9f4;
+  border-top: 1px solid #e5dbc9;
+  background: #f8f2e7;
 }
 
 .registration-ticket-status {
@@ -1182,22 +1261,22 @@ input:focus-visible {
 .registration-cancel-button {
   min-height: 37px;
   padding: 7px 12px;
-  border-color: #e5d8d2;
+  border-color: #d8a58d;
   background: var(--color-card);
-  color: #80594d;
+  color: var(--color-terracotta);
   font-size: 0.78rem;
 }
 
 .registration-cancel-button:hover {
-  border-color: #d9c5bc;
-  background: #f8efeb;
+  border-color: #c47d5d;
+  background: #f5e6dc;
 }
 
 .registrations-empty {
   width: min(100% - 40px, 600px);
   margin: 72px auto;
   padding: 44px 30px;
-  border: 1px solid #e7e4dc;
+  border: 1px solid #dfd4c0;
   border-radius: var(--radius-xl);
   background: var(--color-card);
   box-shadow: var(--shadow-card);
@@ -1206,7 +1285,7 @@ input:focus-visible {
 
 .registrations-empty-mark {
   margin-bottom: 18px;
-  background: #ecefe8;
+  background: #e6eadb;
 }
 
 .registrations-empty .registration-primary-button {
@@ -1215,9 +1294,9 @@ input:focus-visible {
 
 .events-empty {
   padding: 42px 24px;
-  border: 1px dashed #d8d5cb;
+  border: 1px dashed #cbbd9f;
   border-radius: var(--radius-lg);
-  background: rgb(255 254 250 / 72%);
+  background: rgb(255 253 247 / 88%);
   text-align: center;
 }
 
@@ -1236,9 +1315,9 @@ input:focus-visible {
   min-height: 40px;
   margin-top: 17px;
   padding: 8px 15px;
-  border: 1px solid #dce3d7;
+  border: 1px solid #b9c9ad;
   border-radius: var(--radius-md);
-  background: #ecefe8;
+  background: #e6eadb;
   color: var(--color-primary);
   font: inherit;
   font-size: 0.84rem;
@@ -1246,7 +1325,7 @@ input:focus-visible {
 }
 
 .events-empty button:hover {
-  background: #e1e7dc;
+  background: #dbe5d2;
 }
 
 .navbar-brand:focus-visible,
@@ -1260,7 +1339,7 @@ input:focus-visible {
 .registration-secondary-button:focus-visible,
 .registration-cancel-button:focus-visible,
 .events-empty button:focus-visible {
-  outline: 3px solid rgb(91 109 85 / 38%);
+  outline: 3px solid rgb(40 88 62 / 48%);
   outline-offset: 3px;
 }
 
@@ -1539,19 +1618,39 @@ input:focus-visible {
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-primary: #a9bd9d;
-  --color-primary-hover: #bdd0b1;
-  --color-page: #191c18;
-  --color-card: #222620;
-  --color-slate-900: #f0f1eb;
-  --color-slate-800: #e0e3db;
-  --color-slate-700: #c9cec3;
-  --color-slate-600: #adb4a7;
-  --color-slate-500: #929a8d;
-  --color-slate-400: #747d70;
-  --color-slate-200: #383e35;
-  --color-slate-100: #2b3029;
-  --shadow-card: 0 10px 28px rgb(0 0 0 / 22%);
+  --color-primary: #90c397;
+  --color-primary-hover: #add4a7;
+  --color-on-primary: #17231a;
+  --color-page: #171b16;
+  --color-card: #252d24;
+  --color-slate-900: #f4eddd;
+  --color-slate-800: #e7ddc9;
+  --color-slate-700: #d3c7ae;
+  --color-slate-600: #c0b49a;
+  --color-slate-500: #a99b80;
+  --color-slate-400: #8d7e63;
+  --color-slate-200: #4a5446;
+  --color-slate-100: #30392f;
+  --color-terracotta: #efa082;
+  --color-terracotta-surface: #482f27;
+  --color-terracotta-border: #9a614e;
+  --color-gold: #f0c968;
+  --color-gold-surface: #493c20;
+  --color-gold-border: #8e763a;
+  --color-sage: #bad18d;
+  --category-competition-text: #bbdfbd;
+  --category-competition-bg: #2b4833;
+  --category-competition-border: #547d59;
+  --category-workshop-text: #f2d580;
+  --category-workshop-bg: #493c20;
+  --category-workshop-border: #8e763a;
+  --category-cultural-text: #f3a286;
+  --category-cultural-bg: #4d3028;
+  --category-cultural-border: #91604c;
+  --category-college-text: #c5d89d;
+  --category-college-bg: #374332;
+  --category-college-border: #687c51;
+  --shadow-card: 0 10px 28px rgb(0 0 0 / 30%);
   background: var(--color-page);
 }
 
@@ -1573,28 +1672,28 @@ input:focus-visible {
 :root[data-theme="dark"] .registration-secondary-button:focus-visible,
 :root[data-theme="dark"] .registration-cancel-button:focus-visible,
 :root[data-theme="dark"] .events-empty button:focus-visible {
-  outline-color: rgb(169 189 157 / 55%);
+  outline-color: rgb(144 195 151 / 72%);
 }
 
 :root[data-theme="dark"] .app-navbar {
   border-bottom-color: var(--color-slate-200);
-  background: rgb(34 38 32 / 94%);
-  box-shadow: 0 2px 12px rgb(0 0 0 / 18%);
+  background: rgb(37 45 36 / 96%);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 28%);
 }
 
 :root[data-theme="dark"] .navbar-brand-mark,
 :root[data-theme="dark"] .navbar-badge {
-  color: #20251d;
+  color: var(--color-on-primary);
 }
 
 :root[data-theme="dark"] .navbar-link:hover {
-  background: #2d342b;
+  background: #354333;
   color: var(--color-primary);
 }
 
 :root[data-theme="dark"] .navbar-link.is-active,
 :root[data-theme="dark"] .theme-toggle-icon {
-  background: #30382d;
+  background: #354333;
   color: var(--color-primary);
 }
 
@@ -1610,27 +1709,27 @@ input:focus-visible {
 }
 
 :root[data-theme="dark"] .event-hero {
-  background: linear-gradient(180deg, #242922 0%, var(--color-page) 100%);
+  background: linear-gradient(180deg, #273128 0%, var(--color-page) 100%);
 }
 
 :root[data-theme="dark"] .event-hero-eyebrow,
 :root[data-theme="dark"] .registration-eyebrow,
 :root[data-theme="dark"] .category-pill {
   border-color: var(--color-slate-200);
-  background: #252b24;
+  background: #2c352b;
   color: var(--color-slate-600);
 }
 
 :root[data-theme="dark"] .category-pill:hover {
-  border-color: #66745d;
-  background: #30382d;
+  border-color: #76916e;
+  background: #374435;
   color: var(--color-primary);
 }
 
 :root[data-theme="dark"] .category-pill.is-selected {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: #20251d;
+  color: var(--color-on-primary);
 }
 
 :root[data-theme="dark"] .event-search,
@@ -1650,15 +1749,15 @@ input:focus-visible {
 }
 
 :root[data-theme="dark"] .event-search:focus-within {
-  box-shadow: 0 0 0 3px rgb(169 189 157 / 17%);
+  box-shadow: 0 0 0 3px rgb(144 195 151 / 24%);
 }
 
 :root[data-theme="dark"] .event-search-icon {
-  border-color: #929a8d;
+  border-color: #c0b49a;
 }
 
 :root[data-theme="dark"] .event-search-icon::after {
-  background: #929a8d;
+  background: #c0b49a;
 }
 
 :root[data-theme="dark"] .event-search input::placeholder,
@@ -1676,162 +1775,193 @@ input:focus-visible {
 
 :root[data-theme="dark"] .event-card-placeholder {
   background:
-    radial-gradient(ellipse at 75% 15%, rgb(226 234 216 / 13%), transparent 36%),
-    linear-gradient(135deg, #344033, #273229);
+    radial-gradient(ellipse at 75% 15%, rgb(244 237 221 / 18%), transparent 36%),
+    linear-gradient(135deg, #46503a, #30382b);
 }
 
 :root[data-theme="dark"] .event-card-placeholder[data-category="competition"] {
   background:
-    radial-gradient(ellipse at 75% 15%, rgb(226 234 216 / 13%), transparent 36%),
-    linear-gradient(135deg, #33443a, #26352e);
+    radial-gradient(ellipse at 75% 15%, rgb(220 247 214 / 20%), transparent 36%),
+    linear-gradient(135deg, #315b3d, #244331);
 }
 
 :root[data-theme="dark"] .event-card-placeholder[data-category="workshop"] {
   background:
-    radial-gradient(ellipse at 75% 15%, rgb(226 234 216 / 13%), transparent 36%),
-    linear-gradient(135deg, #444033, #34352a);
+    radial-gradient(ellipse at 75% 15%, rgb(255 230 160 / 20%), transparent 36%),
+    linear-gradient(135deg, #685322, #493b20);
 }
 
 :root[data-theme="dark"] .event-card-placeholder[data-category="cultural"] {
   background:
-    radial-gradient(ellipse at 75% 15%, rgb(226 234 216 / 13%), transparent 36%),
-    linear-gradient(135deg, #493a32, #382d29);
+    radial-gradient(ellipse at 75% 15%, rgb(255 208 178 / 18%), transparent 36%),
+    linear-gradient(135deg, #70422f, #4a2f27);
 }
 
 :root[data-theme="dark"] .event-card-placeholder[data-category="college-event"] {
   background:
-    radial-gradient(ellipse at 75% 15%, rgb(226 234 216 / 13%), transparent 36%),
-    linear-gradient(135deg, #3e4035, #303329);
+    radial-gradient(ellipse at 75% 15%, rgb(225 242 188 / 18%), transparent 36%),
+    linear-gradient(135deg, #53633d, #34422f);
 }
 
 :root[data-theme="dark"] .event-placeholder-art {
-  border-color: rgb(222 231 211 / 22%);
-  background: rgb(231 238 221 / 9%);
+  border-color: rgb(244 237 221 / 35%);
+  background: rgb(244 237 221 / 14%);
   box-shadow:
-    0 18px 36px rgb(0 0 0 / 12%),
-    inset 0 0 0 14px rgb(231 238 221 / 7%);
+    0 18px 36px rgb(0 0 0 / 22%),
+    inset 0 0 0 14px rgb(244 237 221 / 12%);
 }
 
 :root[data-theme="dark"] .event-placeholder-art::before {
-  border-color: rgb(222 231 211 / 26%);
-  background: rgb(222 231 211 / 13%);
+  border-color: rgb(244 237 221 / 40%);
+  background: rgb(244 237 221 / 18%);
 }
 
 :root[data-theme="dark"] .event-placeholder-art::after {
-  border-color: rgb(222 231 211 / 22%);
-  background: rgb(231 238 221 / 14%);
+  border-color: rgb(244 237 221 / 34%);
+  background: rgb(244 237 221 / 20%);
 }
 
 :root[data-theme="dark"] .event-card-placeholder[data-category="cultural"] .event-placeholder-art::before {
-  border-color: rgb(222 231 211 / 20%);
+  border-color: rgb(243 162 134 / 65%);
   background: transparent;
 }
 
-:root[data-theme="dark"] .event-card-category,
-:root[data-theme="dark"] .event-featured-badge {
-  border-color: rgb(34 38 32 / 55%);
-  background: rgb(34 38 32 / 90%);
-  color: var(--color-slate-800);
+:root[data-theme="dark"] .event-card-placeholder[data-category="competition"] .event-placeholder-art,
+:root[data-theme="dark"] .event-card-placeholder[data-category="competition"] .event-placeholder-art::before,
+:root[data-theme="dark"] .event-card-placeholder[data-category="competition"] .event-placeholder-art::after {
+  border-color: rgb(187 223 189 / 64%);
 }
 
-:root[data-theme="dark"] .event-featured-badge,
+:root[data-theme="dark"] .event-card-placeholder[data-category="competition"] .event-placeholder-art::before {
+  background: rgb(187 223 189 / 24%);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="workshop"] .event-placeholder-art,
+:root[data-theme="dark"] .event-card-placeholder[data-category="workshop"] .event-placeholder-art::before,
+:root[data-theme="dark"] .event-card-placeholder[data-category="workshop"] .event-placeholder-art::after {
+  border-color: rgb(242 213 128 / 68%);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="workshop"] .event-placeholder-art::before {
+  background: rgb(242 213 128 / 25%);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="cultural"] .event-placeholder-art,
+:root[data-theme="dark"] .event-card-placeholder[data-category="cultural"] .event-placeholder-art::after {
+  border-color: rgb(243 162 134 / 68%);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="cultural"] .event-placeholder-art::after {
+  background: rgb(243 162 134 / 26%);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="college-event"] .event-placeholder-art,
+:root[data-theme="dark"] .event-card-placeholder[data-category="college-event"] .event-placeholder-art::before,
+:root[data-theme="dark"] .event-card-placeholder[data-category="college-event"] .event-placeholder-art::after {
+  border-color: rgb(197 216 157 / 68%);
+}
+
+:root[data-theme="dark"] .event-card-placeholder[data-category="college-event"] .event-placeholder-art::before {
+  background: rgb(197 216 157 / 28%);
+}
+
 :root[data-theme="dark"] .event-category-pill {
   color: var(--color-primary);
 }
 
 :root[data-theme="dark"] .event-category-pill {
-  border-color: #424a3e;
-  background: #2d342b;
+  border-color: #617653;
+  background: #354332;
 }
 
 :root[data-theme="dark"] .event-seat-progress {
-  background: #343a32;
+  background: #3a4436;
 }
 
 :root[data-theme="dark"] .event-full-badge {
-  border-color: #60443b;
-  background: #392b27;
-  color: #e0a998;
+  border-color: var(--color-terracotta-border);
+  background: var(--color-terracotta-surface);
+  color: var(--color-terracotta);
 }
 
 :root[data-theme="dark"] .event-card-button,
 :root[data-theme="dark"] .event-modal-register,
 :root[data-theme="dark"] .registration-primary-button {
-  color: #20251d;
-  box-shadow: 0 3px 8px rgb(0 0 0 / 20%);
+  color: var(--color-on-primary);
+  box-shadow: 0 4px 11px rgb(0 0 0 / 32%);
 }
 
 :root[data-theme="dark"] .event-card-registered {
-  border-color: #45523e;
-  background: #2b3528;
+  border-color: #577858;
+  background: #2e4631;
   color: var(--color-primary);
 }
 
 :root[data-theme="dark"] .event-modal-close {
   border-color: var(--color-slate-200);
-  background: #2b3029;
+  background: #30392f;
   color: var(--color-slate-700);
 }
 
 :root[data-theme="dark"] .event-modal-close:hover {
-  background: #343a32;
+  background: #3b4739;
   color: var(--color-slate-900);
 }
 
 :root[data-theme="dark"] .event-updates {
-  border-color: #454435;
-  background: #2c2d25;
+  border-color: #8e763a;
+  background: #3b3322;
 }
 
 :root[data-theme="dark"] .event-detail-availability {
   border-color: var(--color-slate-200);
-  background: #1e221d;
+  background: #1e251e;
 }
 
 :root[data-theme="dark"] .event-modal-register:disabled {
   border-color: var(--color-slate-200);
-  background: #343a32;
+  background: #3a4436;
   color: var(--color-slate-500);
 }
 
 :root[data-theme="dark"] .registration-form input {
-  border-color: #42483f;
-  background: #1c201b;
+  border-color: #59644f;
+  background: #1d241d;
   color: var(--color-slate-900);
 }
 
 :root[data-theme="dark"] .registration-form input:focus {
-  box-shadow: 0 0 0 3px rgb(169 189 157 / 16%);
+  box-shadow: 0 0 0 3px rgb(144 195 151 / 24%);
 }
 
 :root[data-theme="dark"] .registration-secondary-button,
 :root[data-theme="dark"] .registration-cancel-button {
-  border-color: #42483f;
-  background: #292e27;
+  border-color: #59644f;
+  background: #2d362c;
   color: var(--color-slate-700);
 }
 
 :root[data-theme="dark"] .registration-secondary-button:hover {
-  border-color: #5a6255;
-  background: #343a32;
+  border-color: #839573;
+  background: #3b4739;
 }
 
 :root[data-theme="dark"] .registration-error {
-  border-color: #60443b;
-  border-left-color: #d38670;
-  background: #392b27;
-  color: #efb5a2;
+  border-color: #9a614e;
+  border-left-color: var(--color-terracotta);
+  background: #482f27;
+  color: #f3b49b;
 }
 
 :root[data-theme="dark"] .registration-success-mark,
 :root[data-theme="dark"] .registrations-empty-mark {
-  border-color: #45523e;
-  background: #2b3528;
+  border-color: #577858;
+  background: #2e4631;
   color: var(--color-primary);
 }
 
 :root[data-theme="dark"] .registration-ticket-accent {
-  background: linear-gradient(180deg, #74866a, var(--color-primary));
+  background: linear-gradient(180deg, #e0b75e, var(--color-primary));
 }
 
 :root[data-theme="dark"] .registration-attendee {
@@ -1840,30 +1970,30 @@ input:focus-visible {
 
 :root[data-theme="dark"] .registration-ticket-footer {
   border-top-color: var(--color-slate-200);
-  background: #1e221d;
+  background: #1e251e;
 }
 
 :root[data-theme="dark"] .registration-cancel-button {
-  border-color: #60443b;
-  color: #e0a998;
+  border-color: var(--color-terracotta-border);
+  color: var(--color-terracotta);
 }
 
 :root[data-theme="dark"] .registration-cancel-button:hover {
-  border-color: #805548;
-  background: #392b27;
+  border-color: #c47d5d;
+  background: #482f27;
 }
 
 :root[data-theme="dark"] .events-empty {
-  border-color: #454b41;
-  background: rgb(34 38 32 / 72%);
+  border-color: #647252;
+  background: rgb(37 45 36 / 90%);
 }
 
 :root[data-theme="dark"] .events-empty button {
-  border-color: #45523e;
-  background: #2b3528;
+  border-color: #577858;
+  background: #2e4631;
   color: var(--color-primary);
 }
 
 :root[data-theme="dark"] .events-empty button:hover {
-  background: #354130;
+  background: #3b563e;
 }

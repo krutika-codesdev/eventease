@@ -61,7 +61,12 @@ function EventCard({
           </div>
         )}
         <div className="event-card-visual-labels">
-          <span className="event-card-category">{event.category || 'Event'}</span>
+          <span
+            className="event-card-category"
+            data-category={visualCategory}
+          >
+            {event.category || 'Event'}
+          </span>
           {event.featured && (
             <span className="event-featured-badge">Featured</span>
           )}
